@@ -1,15 +1,18 @@
 package il.ac.tau.cs.software1.polynomial;
+import java.util.Arrays;
 
 /*
  * A polynomial with real coefficients: p(x) = a0 + a1*x + a2*x^2 + ... + an*x^n
  */
 public class Polynomial {
 
+	private int degree;
 	private double[] coefficients;
 	/*
 	 * Creates the zero polynomial: p(x) = 0 for every x.
 	 */
 	public Polynomial() {
+		this.degree = 0;
 		this.coefficients = new double[1];
 	}
 
@@ -21,11 +24,15 @@ public class Polynomial {
 	 * @post: later changes to the given array do not change this polynomial
 	 */
 	public Polynomial(double[] coefficients) {
-		int degree = coefficients.length - 1;
+		this.degree = coefficients.length - 1;
+		this.coefficients = coefficients.clone();
+		updateDegree();
+	}
+
+	private void updateDegree() {
 		while (degree > 0 && coefficients[degree] == 0) {
 			degree--;
 		}
-		this.coefficients = Arrays.copyOf(coefficients, degree + 1);
 	}
 
 	/*
@@ -33,7 +40,7 @@ public class Polynomial {
 	 * The degree of the zero polynomial is 0.
 	 */
 	public int getDegree() {
-		return coefficients.length - 1;
+		return degree;
 	}
 
 	/*
@@ -56,7 +63,20 @@ public class Polynomial {
 	 * @pre: n >= 0
 	 */
 	public void setCoefficient(int n, double c) {
-		// TODO (Question 2): implement
+		if (n > degree && c == 0) {
+			return;
+		}
+
+		if (n >= coefficients.length) {
+			coefficients = Arrays.copyOf(coefficients, n + 1);
+		}
+
+		coefficients[n] = c;
+
+		if (n >= degree) {
+			degree = n;
+			updateDegree();
+		}
 	}
 
 	/*
